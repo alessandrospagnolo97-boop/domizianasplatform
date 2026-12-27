@@ -137,20 +137,72 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
 .wrap{position:relative;z-index:1}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #stars svg{position:absolute;fill:#f0c869;opacity:.85;filter:drop-shadow(0 0 4px rgba(240,200,105,.35));will-change:transform;animation:tarotBob var(--d,2.2s) steps(2,end) var(--dl,0s) infinite alternate}
-@keyframes tarotBob{0%{transform:translateY(-7px)}100%{transform:translateY(7px)}}
+@keyframes tarotBob{0%{transform:translate(var(--dx,-5px),var(--dy,-7px)) scale(.88)}100%{transform:translate(calc(var(--dx,-5px) * -1),calc(var(--dy,-7px) * -1)) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){#stars svg{animation:none}}
+/* ===== Draw Your Card (Ritual Table) ===== */
+.draw-cta{display:flex;justify-content:center;margin:28px 0 8px}
+.draw-btn{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d8b66a;padding:11px 24px;white-space:nowrap;border:1px solid #d8b66a88;background:linear-gradient(180deg,#2a1822,#1a121c);box-shadow:0 6px 20px #0008,inset 0 0 0 3px #14121f,inset 0 0 0 4px #d8b66a44;transition:transform .18s,border-color .18s,box-shadow .18s}
+.draw-btn:hover{border-color:#d8b66a;box-shadow:0 8px 26px #000a,inset 0 0 0 3px #14121f,inset 0 0 0 4px #d8b66a88;transform:translateY(-2px)}
+.draw-btn:before,.draw-btn:after{content:"✦";font-size:12px;margin:0 12px;vertical-align:middle;opacity:.85}
+.ritual-wrap{max-width:920px;margin:0 auto}
+.ritual-stage{perspective:1100px;margin:8px auto 0}
+.ritual-table{position:relative;min-height:520px;padding:34px 20px 44px;border-radius:14px;background:radial-gradient(ellipse at 50% 42%,#3a1b24 0%,#221118 52%,#140c10 100%);border:1px solid #3c261d;box-shadow:0 28px 60px #000c,inset 0 0 80px #000a;transform:rotateX(11deg);transform-style:preserve-3d;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.ritual-table:before{content:"";position:absolute;inset:14px;border:1px solid #d8b66a55;border-radius:8px;pointer-events:none;box-shadow:inset 0 0 0 6px #0000,inset 0 0 0 7px #d8b66a28}
+.candle{position:absolute;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff2c2 0%,#f0b44b 24%,#b5531a44 55%,transparent 75%);box-shadow:0 0 38px 18px rgba(240,175,70,.22);animation:flicker 1.8s ease-in-out infinite alternate;pointer-events:none}
+.candle:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff9de;box-shadow:0 0 10px #ffd26a}
+.candle.c1{left:26px;top:28px}
+.candle.c2{right:26px;top:28px;animation-delay:-.7s}
+.candle.c3{left:36px;bottom:28px;animation-delay:-1.1s}
+.candle.c4{right:36px;bottom:28px;animation-delay:-.4s}
+@keyframes flicker{0%{transform:scale(.93);opacity:.82}50%{transform:scale(1.06);opacity:1}100%{transform:scale(.96);opacity:.88}}
+.ritual-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#d8b66acc;font-size:17px;letter-spacing:.06em;text-align:center}
+.ritual-board{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;position:relative;z-index:2;width:100%}
+.deck-pile{position:relative;width:168px;height:285px;cursor:pointer;padding:0;border:0;background:none;transform-style:preserve-3d;transition:transform .2s}
+.deck-pile:hover{transform:translateY(-4px) scale(1.02)}
+.deck-pile svg{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;box-shadow:0 14px 28px #000b}
+.deck-pile svg:nth-child(1){transform:translate(-5px,6px) rotate(-1.6deg)}
+.deck-pile svg:nth-child(2){transform:translate(-2px,3px) rotate(.8deg)}
+.deck-pile svg:nth-child(3){transform:translate(0,0)}
+.deck-pile.shuffling svg:nth-child(1){animation:shuf1 .42s ease-in-out}
+.deck-pile.shuffling svg:nth-child(2){animation:shuf2 .42s ease-in-out}
+.deck-pile.shuffling svg:nth-child(3){animation:shuf3 .42s ease-in-out}
+@keyframes shuf1{0%,100%{transform:translate(-5px,6px) rotate(-1.6deg)}35%{transform:translate(-34px,-6px) rotate(-8deg)}70%{transform:translate(22px,2px) rotate(4deg)}}
+@keyframes shuf2{0%,100%{transform:translate(-2px,3px) rotate(.8deg)}40%{transform:translate(30px,-8px) rotate(7deg)}75%{transform:translate(-16px,4px) rotate(-5deg)}}
+@keyframes shuf3{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-12px) scale(1.03)}}
+.drawn-slot{width:176px;height:299px;perspective:1000px;position:relative}
+.drawn-slot .empty{position:absolute;inset:0;border:1px dashed #d8b66a55;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#d8b66a77;font:600 13px/1.3 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:12px}
+.drawn-card{position:relative;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transform:translateX(-110px) translateY(-18px) scale(.85);opacity:0;transition:transform .48s cubic-bezier(.22,.85,.32,1),opacity .2s}
+.drawn-card.ready{opacity:1;transform:translateX(0) translateY(0) scale(1)}
+.drawn-card.revealed .drawn-inner{transform:rotateY(180deg)}
+.drawn-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .46s cubic-bezier(.3,.1,.2,1)}
+.drawn-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px;overflow:hidden;box-shadow:0 18px 36px #000c}
+.drawn-face svg{display:block;width:100%;height:100%}
+.drawn-front{transform:rotateY(180deg)}
+.drawn-result{text-align:center;min-height:66px;position:relative;z-index:2}
+.drawn-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;color:#ece2c8;letter-spacing:.04em}
+.drawn-hint{font-size:13px;color:#d8b66aaa;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.draw-again{margin-top:8px;padding:7px 16px;border:1px solid #d8b66a66;border-radius:4px;color:#d8b66a;font:600 13px 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase}
+.draw-again:hover{border-color:#d8b66a}
+@media(max-width:700px){.draw-cta{margin:16px 0 4px}.draw-btn{font-size:14px;letter-spacing:.14em;padding:9px 16px}.draw-btn:before,.draw-btn:after{font-size:10px;margin:0 8px}.ritual-wrap .back{margin:12px 0 8px}.ritual-table{min-height:0;padding:18px 10px 20px;gap:12px;transform:rotateX(5deg)}.ritual-sub{font-size:13px}.ritual-board{gap:16px}.deck-pile{width:118px;height:200px}.drawn-slot{width:124px;height:210px}.drawn-result{min-height:56px}.drawn-title{font-size:21px;line-height:1.15}.drawn-hint{font-size:11px}.draw-again{margin-top:6px;padding:6px 14px;font-size:12px}.candle{width:20px;height:20px}.candle.c1{left:14px;top:14px}.candle.c2{right:14px;top:14px}.candle.c3{left:14px;bottom:14px}.candle.c4{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.candle,.deck-pile.shuffling svg{animation:none}.drawn-card,.drawn-inner{transition:none}}
 </style>
 </head>
 <body>
 <div id="stars" aria-hidden="true">
- <svg viewBox="0 0 24 24" style="left:4%;top:9%;width:22px;--d:2.1s;--dl:-.3s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="right:6%;top:12%;width:16px;--d:2.6s;--dl:-1.1s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="left:11%;top:34%;width:14px;--d:2.4s;--dl:-.7s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="right:3%;top:41%;width:24px;--d:2.8s;--dl:-1.5s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="left:2%;top:62%;width:20px;--d:2.3s;--dl:-.2s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="right:10%;top:68%;width:15px;--d:2.0s;--dl:-.9s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="left:16%;top:84%;width:16px;--d:2.7s;--dl:-1.3s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
- <svg viewBox="0 0 24 24" style="right:5%;top:88%;width:20px;--d:2.5s;--dl:-.5s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="left:6%;top:7%;width:22px;--d:1.15s;--dl:-.3s;--dx:-6px;--dy:-8px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="left:21%;top:14%;width:13px;--d:1.45s;--dl:-.8s;--dx:5px;--dy:-6px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:7%;top:10%;width:16px;--d:1.25s;--dl:-1.1s;--dx:6px;--dy:-7px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:22%;top:22%;width:18px;--d:1.05s;--dl:-.4s;--dx:-5px;--dy:6px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="left:11%;top:31%;width:14px;--d:1.6s;--dl:-.7s;--dx:4px;--dy:-5px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:14%;top:36%;width:15px;--d:.95s;--dl:-.2s;--dx:6px;--dy:7px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:4%;top:43%;width:24px;--d:1.35s;--dl:-1.5s;--dx:-6px;--dy:-8px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:27%;top:46%;width:20px;--d:1.1s;--dl:-.9s;--dx:5px;--dy:-7px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="left:4%;top:57%;width:20px;--d:1.5s;--dl:-.2s;--dx:-5px;--dy:6px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:19%;top:58%;width:13px;--d:1.7s;--dl:-1.2s;--dx:-4px;--dy:-6px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:8%;top:69%;width:16px;--d:1.2s;--dl:-.9s;--dx:5px;--dy:8px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="left:16%;top:74%;width:14px;--d:1.0s;--dl:-.6s;--dx:6px;--dy:-5px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="left:7%;top:85%;width:18px;--d:1.4s;--dl:-1.3s;--dx:5px;--dy:7px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+ <svg viewBox="0 0 24 24" style="right:12%;top:87%;width:21px;--d:1.3s;--dl:-.5s;--dx:-6px;--dy:-6px"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
 </div>
 <header class="wrap"><h1>DOMIZIANA</h1><p>Independent music, straight from the tape.</p></header>
 <main class="wrap" id="app"></main>
@@ -320,11 +372,45 @@ let cur=null, pitch=0, zero=0, rotated=false;
 const track=()=>cur.r.tracks[cur.i];
 
 /* ===== LIBRERIA (routing con hash) ===== */
+function renderDraw(){
+ const album=RELEASES.find(x=>x.id==='if-god-is-real');
+ const backSvg=tarotCard(IF_GOD_BACK);
+ $('#stars').hidden=true;
+ $('#app').innerHTML=`<div class="ritual-wrap"><button class="back" data-a="home">← Discography</button><div class="ritual-stage"><div class="ritual-table"><span class="candle c1"></span><span class="candle c2"></span><span class="candle c3"></span><span class="candle c4"></span><div class="ritual-sub">If God is real, she’s reading tarots in my nonna’s dialect</div><div class="ritual-board"><button class="deck-pile" id="deck-pile" aria-label="Draw a tarot card">${backSvg}${backSvg}${backSvg}</button><div class="drawn-slot" id="drawn-slot"><div class="empty">Click the deck</div></div></div><div class="drawn-result" id="drawn-result"></div></div></div></div>`;
+ let busy=false;
+ const draw=()=>{
+  if(busy)return;
+  busy=true;
+  const pile=$('#deck-pile'),slot=$('#drawn-slot'),res=$('#drawn-result');
+  pile.classList.remove('shuffling');void pile.offsetWidth;pile.classList.add('shuffling');
+  const idx=Math.floor(Math.random()*album.tracks.length);
+  const t=album.tracks[idx];
+  const frontSvg=tarotCard(IF_GOD_TAROT[idx]);
+  res.innerHTML='';
+  setTimeout(()=>{
+   pile.classList.remove('shuffling');
+   slot.innerHTML=`<button class="drawn-card" id="drawn-card" aria-label="Open ${esc(t.title)}"><span class="drawn-inner"><span class="drawn-face">${backSvg}</span><span class="drawn-face drawn-front">${frontSvg}</span></span></button>`;
+   const card=$('#drawn-card');
+   card.onclick=()=>{load(album,idx);location.hash='if-god-is-real'};
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    card.classList.add('ready');
+    setTimeout(()=>{
+     card.classList.add('revealed');
+     res.innerHTML=`<div class="drawn-title">${esc(t.title)}</div><div class="drawn-hint">Click the card to open the track</div><button class="draw-again" id="draw-again">Draw again</button>`;
+     $('#draw-again').onclick=draw;
+     busy=false;
+    },180);
+   }));
+  },360);
+ };
+ $('#deck-pile').onclick=draw;
+}
 function render(){
+ if(location.hash==='#draw')return renderDraw();
  const r=RELEASES.find(x=>'#'+x.id===location.hash);
  $('#stars').hidden=!!r;
  $('#app').innerHTML=r?`<button class="back" data-a="home">← Discography</button><div class="album"><div class="hero">${cover(r)}</div><div><h2>${r.title}</h2><small>${info(r)}</small>${r.tracks.map((t,i)=>`<div class="row" data-key="${r.id}:${i}"><span>${i+1}</span><span>${t.title}</span><small>${fmt(t.dur)}</small><button class="pb" data-play="${r.id}:${i}" aria-label="Play ${t.title}">${icon('play')}</button></div>`).join('')}${refsHTML(r)}</div></div>`
- :['Albums','EPs','Singles'].filter(t=>RELEASES.some(x=>x.type===t)).map(type=>`<section><h2>${type}</h2><div class="grid">${RELEASES.filter(x=>x.type===type).map(x=>`<button class="rel" data-open="${x.id}">${cover(x)}<span><b>${x.title}</b><small>${info(x)}</small></span></button>`).join('')}</div></section>`).join('');
+ :`<div class="draw-cta"><button class="draw-btn" data-open="draw">Draw Your Card</button></div>`+['Albums','EPs','Singles'].filter(t=>RELEASES.some(x=>x.type===t)).map(type=>`<section><h2>${type}</h2><div class="grid">${RELEASES.filter(x=>x.type===type).map(x=>`<button class="rel" data-open="${x.id}">${cover(x)}<span><b>${x.title}</b><small>${info(x)}</small></span></button>`).join('')}</div></section>`).join('');
  sync();
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
