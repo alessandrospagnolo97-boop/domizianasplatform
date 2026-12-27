@@ -378,14 +378,14 @@ function updateMediaSession(r,i){
  if(!updateMediaSession.bound){
   updateMediaSession.bound=true;
   const h={
-   play:()=>setState('play'),
+   play:()=>{prepare();setState('play')},
    pause:()=>setState('pause'),
    stop:()=>setState('stop'),
-   previoustrack:()=>actions.prev(),
-   nexttrack:()=>actions.next(),
-   seekbackward:d=>{if(cur){engine.pos=clamp(engine.pos-(d.seekOffset||10),0,track().dur);updatePositionState()}},
-   seekforward:d=>{if(cur){engine.pos=clamp(engine.pos+(d.seekOffset||10),0,track().dur);updatePositionState()}},
-   seekto:d=>{if(cur&&Number.isFinite(d.seekTime)){engine.pos=clamp(d.seekTime,0,track().dur);updatePositionState()}}
+   previoustrack:()=>{prepare();actions.prev()},
+   nexttrack:()=>{prepare();actions.next()},
+   seekbackward:d=>{if(cur){engine.pos=clamp(engine.pos-((d&&d.seekOffset)||10),0,track().dur);updatePositionState()}},
+   seekforward:d=>{if(cur){engine.pos=clamp(engine.pos+((d&&d.seekOffset)||10),0,track().dur);updatePositionState()}},
+   seekto:d=>{if(cur&&d&&Number.isFinite(d.seekTime)){engine.pos=clamp(d.seekTime,0,track().dur);updatePositionState()}}
   };
   for(const [k,fn] of Object.entries(h))try{navigator.mediaSession.setActionHandler(k,fn)}catch{}
  }
@@ -404,7 +404,7 @@ function load(r,i){
  $('#stripe').setAttribute('fill',r.c[0]);
  updateMediaSession(r,i);
 }
-function setState(s){engine.setState(s);sync();updatePositionState()}
+function setState(s){engine.setState(s);sync();if('mediaSession' in navigator)navigator.mediaSession.playbackState=s==='play'?'playing':s==='pause'?'paused':'none';updatePositionState()}
 function skip(d){
  const list=RELEASES.flatMap(r=>r.tracks.map((_,i)=>[r,i]));
  const n=list.findIndex(([r,i])=>r===cur.r&&i===cur.i);
