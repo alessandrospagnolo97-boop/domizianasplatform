@@ -70,7 +70,7 @@ small{color:var(--dim);font-size:14px}
 #keys [data-a=toggle]{background:linear-gradient(#f4854f,#d5551f)}
 button:active,.hit,#keys button.down{transform:translateY(4px);filter:brightness(.82)}
 #keys button:active,#keys .hit,#keys .down{box-shadow:0 1px 0 #15181a}
-@media(max-width:700px){.album{grid-template-columns:1fr}.hero svg{max-width:240px}.grid{grid-template-columns:1fr}.rel{display:flex;gap:16px;align-items:center}.rel svg{width:104px;margin:0;flex:none}body{padding-bottom:140px}#mini{flex-wrap:wrap;row-gap:4px}.mid{flex:1 0 100%;order:-1}#open{margin-left:auto}}
+@media(max-width:700px){.album{grid-template-columns:1fr}.hero svg{max-width:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.rel{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:100%}.rel svg{width:100%;margin:0 0 10px;flex:none}body{padding-bottom:140px}#mini{flex-wrap:wrap;row-gap:4px}.mid{flex:1 0 100%;order:-1}#open{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ===== Finitura analogica ===== */
@@ -118,7 +118,7 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
 #seek{--acc:#d8b66a}
 #keys button,#keys [data-a=toggle]{color:#ece2c8}#keys [data-a=toggle]{border-top-color:#d8b66a}
 #knob i:after{background:#8c2f27}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.rel{text-align:left}.rel svg{width:78px}.hero svg{max-width:220px;margin:auto}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.rel{text-align:center}.rel svg{width:100%;margin-bottom:10px}.hero svg{max-width:220px;margin:auto}}
 .album h2{font-size:clamp(28px,4vw,42px);text-align:left}.album h2:before,.album h2:after{content:none}
 .refs{margin-top:36px;border-top:3px double var(--line);padding-top:16px}
 .refs h3{font-size:26px;margin-bottom:8px}.refs ul{list-style:none}
