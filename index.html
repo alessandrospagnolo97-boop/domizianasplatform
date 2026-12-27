@@ -134,7 +134,7 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
 .flip{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
 .flipped .flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.rear{transform:rotateY(180deg)}.rear svg{filter:hue-rotate(180deg) saturate(1.3)}
+.rear{transform:rotateY(180deg)}.rear svg:not(.tarot){filter:hue-rotate(180deg) saturate(1.3)}
 .ic{display:inline-block;width:22px;height:15px;fill:currentColor;vertical-align:middle}#keys .ic{display:block;margin:0 auto 5px}
 .wrap{position:relative;z-index:1}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -331,9 +331,34 @@ function render(){
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
 /* ===== CONTROLLI ===== */
+const IF_GOD_TAROT=[
+ 'the tower.jpg',          // Beautiful creature
+ 'the devil.jpg',          // Sinking
+ 'strength.jpg',           // Flesh
+ 'the hierophant.jpg',     // Pray for me
+ 'the high priestess.jpg', // Complex is beautiful
+ 'the tower.jpg',          // Feel like shit
+ 'the lovers.jpg',         // Too fast
+ 'the hermit.jpg',         // Depre
+ 'the magician.jpg',       // Coffee gone cold
+ 'the star.jpg',           // All of it
+ 'the moon.jpg',           // Paranoia
+ 'temperance.jpg',         // Don’t get bitter
+ 'the hanged man.jpg',     // Show me how it’s done
+ 'death.jpg'               // Everytime
+];
+const IF_GOD_BACK='the empress.jpg';
+function tarotCard(file){
+ const src=`Tarot cards/${encodeURIComponent(file)}`;
+ return `<svg class="tarot" viewBox="0 0 100 170" aria-hidden="true"><rect width="100" height="170" rx="4" fill="#e9dfc6"/><image href="${src}" x="5" y="5" width="90" height="160" preserveAspectRatio="xMidYMid slice"/></svg>`;
+}
 function load(r,i){
  cur={r,i};engine.pos=0;zero=0;
- $('#mini').hidden=false;$('#mcover').innerHTML=cover(r);$$('#card .face').forEach(f=>f.innerHTML=cover(r));
+ const front=r.id==='if-god-is-real'&&IF_GOD_TAROT[i]?tarotCard(IF_GOD_TAROT[i]):cover(r);
+ const back=r.id==='if-god-is-real'?tarotCard(IF_GOD_BACK):cover(r);
+ $('#mini').hidden=false;$('#mcover').innerHTML=front;
+ $('#card .face:not(.rear)').innerHTML=front;
+ $('#card .face.rear').innerHTML=back;
  $('#mtitle').textContent=`${track().title}, ${r.title}`;
  $('#ltitle').textContent=track().title;$('#ltitle').style.fontSize=Math.min(27,720/track().title.length)+'px';
  $('#lsub').textContent=r.title;
