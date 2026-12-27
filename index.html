@@ -351,6 +351,30 @@ function tarotCard(file){
  const src=`Tarot cards/${encodeURIComponent(file)}`;
  return `<svg class="tarot" viewBox="0 0 100 170" aria-hidden="true"><rect width="100" height="170" rx="4" fill="#e9dfc6"/><image href="${src}" x="5" y="5" width="90" height="160" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
+function updateMediaSession(r,i){
+ if(!('mediaSession' in navigator))return;
+ const art=r.id==='if-god-is-real'&&IF_GOD_TAROT[i]
+  ?new URL(`Tarot cards/${encodeURIComponent(IF_GOD_TAROT[i])}`,location.href).href
+  :new URL('favicon.png',location.href).href;
+ const type=art.endsWith('.png')?'image/png':'image/jpeg';
+ navigator.mediaSession.metadata=new MediaMetadata({
+  title:r.tracks[i].title,
+  artist:'Domiziana',
+  album:r.title,
+  artwork:[{src:art,sizes:'512x512',type}]
+ });
+ if(!updateMediaSession.bound){
+  updateMediaSession.bound=true;
+  const h={
+   play:()=>setState('play'),
+   pause:()=>setState('pause'),
+   stop:()=>setState('stop'),
+   previoustrack:()=>actions.prev(),
+   nexttrack:()=>actions.next()
+  };
+  for(const [k,fn] of Object.entries(h))try{navigator.mediaSession.setActionHandler(k,fn)}catch{}
+ }
+}
 function load(r,i){
  cur={r,i};engine.pos=0;zero=0;
  const front=r.id==='if-god-is-real'&&IF_GOD_TAROT[i]?tarotCard(IF_GOD_TAROT[i]):cover(r);
@@ -362,6 +386,7 @@ function load(r,i){
  $('#ltitle').textContent=track().title;$('#ltitle').style.fontSize=Math.min(27,720/track().title.length)+'px';
  $('#lsub').textContent=r.title;
  $('#stripe').setAttribute('fill',r.c[0]);
+ updateMediaSession(r,i);
 }
 function setState(s){engine.setState(s);sync()}
 function skip(d){
