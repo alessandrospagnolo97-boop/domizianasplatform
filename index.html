@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -154,23 +154,23 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
  <svg viewBox="0 0 24 24" style="left:16%;top:84%;width:16px;--d:2.7s;--dl:-1.3s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
  <svg viewBox="0 0 24 24" style="right:5%;top:88%;width:20px;--d:2.5s;--dl:-.5s"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
 </div>
-<header class="wrap"><h1>DOMIZIANA</h1><p>Musica indipendente, direttamente dal nastro.</p></header>
+<header class="wrap"><h1>DOMIZIANA</h1><p>Independent music, straight from the tape.</p></header>
 <main class="wrap" id="app"></main>
 
 <div id="mini" hidden>
   <span id="mcover"></span>
-  <div class="mid"><div class="meta" id="mtitle"></div><div class="track" id="mbar" role="slider" aria-label="Posizione"><i></i></div></div>
-  <button data-a="prev" aria-label="Precedente"><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M4 2h3v12H4zM19 2L9 8l10 6z"/></svg></button>
-  <button data-a="toggle" class="ptoggle" aria-label="Play o pausa"><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M7 2l12 6-12 6z"/></svg></button>
-  <button data-a="next" aria-label="Successivo"><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M17 2h3v12h-3zM5 2l10 6-10 6z"/></svg></button>
-  <button id="open" data-a="open">Cassetta</button>
+  <div class="mid"><div class="meta" id="mtitle"></div><div class="track" id="mbar" role="slider" aria-label="Position"><i></i></div></div>
+  <button data-a="prev" aria-label="Previous"><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M4 2h3v12H4zM19 2L9 8l10 6z"/></svg></button>
+  <button data-a="toggle" class="ptoggle" aria-label="Play or pause"><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M7 2l12 6-12 6z"/></svg></button>
+  <button data-a="next" aria-label="Next"><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M17 2h3v12h-3zM5 2l10 6-10 6z"/></svg></button>
+  <button id="open" data-a="open">Cassette</button>
 </div>
 
-<div id="full" role="dialog" aria-modal="true" aria-label="Player a cassetta" hidden>
+<div id="full" role="dialog" aria-modal="true" aria-label="Cassette player" hidden>
  <div id="deck">
-  <div class="brand">DOMIZIANA<span>registratore a cassette</span></div>
-  <button id="close" data-a="close">Chiudi</button>
-  <div class="rule"></div><button id="card" data-a="flip" aria-label="Gira la carta" aria-pressed="false"><span class="flip"><span class="face"></span><span class="face rear"></span></span></button><div id="door"></div>
+  <div class="brand">DOMIZIANA<span>cassette recorder</span></div>
+  <button id="close" data-a="close">Close</button>
+  <div class="rule"></div><button id="card" data-a="flip" aria-label="Flip the card" aria-pressed="false"><span class="flip"><span class="face"></span><span class="face rear"></span></span></button><div id="door"></div>
   <svg id="tape" viewBox="0 0 560 340" aria-hidden="true">
     <rect x="4" y="4" width="552" height="332" rx="18" fill="#9aa3a6" fill-opacity=".17" stroke="#c9cfd0" stroke-opacity=".4" stroke-width="2"/>
     <rect x="30" y="24" width="500" height="250" rx="10" fill="#d8d2bd"/><path d="M46 66H514M46 86H514" stroke="#8a8677" stroke-width=".7"/><g fill="#777d80" stroke="#1b1d1f" stroke-width="2"><circle cx="18" cy="18" r="6"/><circle cx="542" cy="18" r="6"/><circle cx="18" cy="322" r="6"/><circle cx="542" cy="322" r="6"/></g>
@@ -188,10 +188,10 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
   </svg>
   <svg class="vu" style="left:604px" viewBox="0 0 136 94"></svg>
   <svg class="vu" style="left:740px" viewBox="0 0 136 94"></svg>
-  <div id="count"><span>Contatore</span><button id="num" data-a="zero" aria-label="Azzera contatore">000</button></div>
+  <div id="count"><span>Counter</span><button id="num" data-a="zero" aria-label="Reset counter">000</button></div>
   <span class="scale" style="left:702px">−10%</span><span class="scale" style="left:802px;text-align:right">+10%</span>
-  <div id="fader" role="slider" aria-label="Pitch, cursore"><i></i></div>
-  <div class="track" id="seek" role="slider" aria-label="Posizione"><i></i></div>
+  <div id="fader" role="slider" aria-label="Pitch, slider"><i></i></div>
+  <div class="track" id="seek" role="slider" aria-label="Position"><i></i></div>
   <div id="keys">
     <button data-a="prev"><b><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M4 2h3v12H4zM19 2L9 8l10 6z"/></svg></b>Prev</button><button data-a="rew"><b><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M11 2L2 8l9 6zM21 2l-9 6 9 6z"/></svg></b>Rew</button>
     <button data-a="toggle" data-k="play"><b><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M7 2l12 6-12 6z"/></svg></b>Play</button><button data-a="pause"><b><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M6 2h4v12H6zM14 2h4v12h-4z"/></svg></b>Pause</button>
@@ -240,10 +240,10 @@ let drafts={};
 try{drafts=JSON.parse(localStorage.getItem('domiziana-refs'))||{}}catch{}
 const saveDrafts=()=>{try{localStorage.setItem('domiziana-refs',JSON.stringify(drafts))}catch{}};
 const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-const info=r=>(r.year?r.year+', ':'')+r.tracks.length+(r.tracks.length>1?' tracce':' traccia');
+const info=r=>(r.year?r.year+', ':'')+r.tracks.length+(r.tracks.length>1?' tracks':' track');
 function refsHTML(r){
- const items=(REFS[r.id]||[]).map(t=>`<li>${esc(t)}</li>`).join('')+(drafts[r.id]||[]).map((t,i)=>`<li>${esc(t)}<button type="button" data-del="${i}" aria-label="Rimuovi reference">×</button></li>`).join('');
- return `<section class="refs"><h3>References</h3>${items?`<ul>${items}</ul>`:'<small>Ancora nessuna reference. Aggiungi la prima qui sotto.</small>'}<form data-id="${r.id}"><input name="ref" maxlength="120" placeholder="Artista, brano o album" aria-label="Nuova reference" required><button>Aggiungi</button></form></section>`;
+ const items=(REFS[r.id]||[]).map(t=>`<li>${esc(t)}</li>`).join('')+(drafts[r.id]||[]).map((t,i)=>`<li>${esc(t)}<button type="button" data-del="${i}" aria-label="Remove reference">×</button></li>`).join('');
+ return `<section class="refs"><h3>References</h3>${items?`<ul>${items}</ul>`:'<small>No references yet. Add the first one below.</small>'}<form data-id="${r.id}"><input name="ref" maxlength="120" placeholder="Artist, track or album" aria-label="New reference" required><button>Add</button></form></section>`;
 }
 document.addEventListener('submit',e=>{
  e.preventDefault();const id=e.target.dataset.id, v=e.target.elements.ref.value.trim();
@@ -324,7 +324,7 @@ const track=()=>cur.r.tracks[cur.i];
 function render(){
  const r=RELEASES.find(x=>'#'+x.id===location.hash);
  $('#stars').hidden=!!r;
- $('#app').innerHTML=r?`<button class="back" data-a="home">← Discografia</button><div class="album"><div class="hero">${cover(r)}</div><div><h2>${r.title}</h2><small>${info(r)}</small>${r.tracks.map((t,i)=>`<div class="row" data-key="${r.id}:${i}"><span>${i+1}</span><span>${t.title}</span><small>${fmt(t.dur)}</small><button class="pb" data-play="${r.id}:${i}" aria-label="Play ${t.title}">${icon('play')}</button></div>`).join('')}${refsHTML(r)}</div></div>`
+ $('#app').innerHTML=r?`<button class="back" data-a="home">← Discography</button><div class="album"><div class="hero">${cover(r)}</div><div><h2>${r.title}</h2><small>${info(r)}</small>${r.tracks.map((t,i)=>`<div class="row" data-key="${r.id}:${i}"><span>${i+1}</span><span>${t.title}</span><small>${fmt(t.dur)}</small><button class="pb" data-play="${r.id}:${i}" aria-label="Play ${t.title}">${icon('play')}</button></div>`).join('')}${refsHTML(r)}</div></div>`
  :['Albums','EPs','Singles'].filter(t=>RELEASES.some(x=>x.type===t)).map(type=>`<section><h2>${type}</h2><div class="grid">${RELEASES.filter(x=>x.type===type).map(x=>`<button class="rel" data-open="${x.id}">${cover(x)}<span><b>${x.title}</b><small>${info(x)}</small></span></button>`).join('')}</div></section>`).join('');
  sync();
 }
