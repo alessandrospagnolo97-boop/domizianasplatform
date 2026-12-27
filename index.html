@@ -351,6 +351,18 @@ function tarotCard(file){
  const src=`Tarot cards/${encodeURIComponent(file)}`;
  return `<svg class="tarot" viewBox="0 0 100 170" aria-hidden="true"><rect width="100" height="170" rx="4" fill="#e9dfc6"/><image href="${src}" x="5" y="5" width="90" height="160" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
+function updatePositionState(){
+ if(!('mediaSession' in navigator)||!navigator.mediaSession.setPositionState||!cur)return;
+ const dur=track().dur;
+ if(!Number.isFinite(dur)||dur<=0)return;
+ try{
+  navigator.mediaSession.setPositionState({
+   duration:dur,
+   playbackRate:Math.max(0.01,1+pitch/100),
+   position:clamp(engine.pos,0,dur)
+  });
+ }catch{}
+}
 function updateMediaSession(r,i){
  if(!('mediaSession' in navigator))return;
  const art=r.id==='if-god-is-real'&&IF_GOD_TAROT[i]
@@ -370,10 +382,14 @@ function updateMediaSession(r,i){
    pause:()=>setState('pause'),
    stop:()=>setState('stop'),
    previoustrack:()=>actions.prev(),
-   nexttrack:()=>actions.next()
+   nexttrack:()=>actions.next(),
+   seekbackward:d=>{if(cur){engine.pos=clamp(engine.pos-(d.seekOffset||10),0,track().dur);updatePositionState()}},
+   seekforward:d=>{if(cur){engine.pos=clamp(engine.pos+(d.seekOffset||10),0,track().dur);updatePositionState()}},
+   seekto:d=>{if(cur&&Number.isFinite(d.seekTime)){engine.pos=clamp(d.seekTime,0,track().dur);updatePositionState()}}
   };
   for(const [k,fn] of Object.entries(h))try{navigator.mediaSession.setActionHandler(k,fn)}catch{}
  }
+ updatePositionState();
 }
 function load(r,i){
  cur={r,i};engine.pos=0;zero=0;
@@ -388,7 +404,7 @@ function load(r,i){
  $('#stripe').setAttribute('fill',r.c[0]);
  updateMediaSession(r,i);
 }
-function setState(s){engine.setState(s);sync()}
+function setState(s){engine.setState(s);sync();updatePositionState()}
 function skip(d){
  const list=RELEASES.flatMap(r=>r.tracks.map((_,i)=>[r,i]));
  const n=list.findIndex(([r,i])=>r===cur.r&&i===cur.i);
