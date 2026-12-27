@@ -327,11 +327,31 @@ function cover(r){
 }
 
 /* ===== MOTORE AUDIO (Web Audio API) =====
- AUDIO DI TEST: lo stesso file per tutti i brani. playbackRate su un
- AudioBufferSourceNode cambia subito velocità e tonalità, anche su mobile. */
+ playbackRate su un AudioBufferSourceNode cambia subito velocità e tonalità,
+ anche su mobile. */
 const TEST_DUR=163.2;
 RELEASES.forEach(r=>r.tracks.forEach(t=>t.dur=TEST_DUR));
-let ctx, buffer;
+const IF_GOD_AUDIO=[
+ 'Beautiful creature.mp3',
+ 'Sinking.mp3',
+ 'Flesh.mp3',
+ 'Pray for me.mp3',
+ 'Complex is beautiful.mp3',
+ 'Feel like shit.mp3',
+ 'Too fast.wav',
+ 'Depre.mp3',
+ 'Coffee gone cold.mp3',
+ 'All of it.mp3',
+ 'Paranoia.mp3',
+ "Don't get bitter.mp3",
+ "Show me how it's done.mp3",
+ 'Everytime.mp3'
+];
+const IF_GOD_DURS=[163.176,39.216,40.008,63.84,149.112,21,41.739,98.688,42.72,28.272,10.128,14.76,28.008,51.504];
+RELEASES.find(r=>r.id==='if-god-is-real')?.tracks.forEach((t,i)=>{if(IF_GOD_DURS[i])t.dur=IF_GOD_DURS[i]});
+const buffers=new Map();
+let ctx, buffer, defaultBuffer;
+const currentDur=()=>cur?track().dur:TEST_DUR;
 /* va chiamata da un tocco, clic o tasto: i browser lo richiedono per l'audio */
 function prepare(){
  if(!ctx){
@@ -339,13 +359,46 @@ function prepare(){
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const data=document.getElementById('test-audio').getAttribute('src').split(',')[1];
   const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
-  ctx.decodeAudioData(bytes.buffer,b=>{buffer=b;if(engine.state==='play')engine.start()},()=>setState('stop'));
+  ctx.decodeAudioData(bytes.buffer,b=>{
+   defaultBuffer=b;
+   if(!cur||cur.r.id!=='if-god-is-real'){buffer=b;if(engine.state==='play')engine.start()}
+  },()=>{});
  }
  ctx.resume();
+ if(cur)loadTrackBuffer(cur.r,cur.i);
+}
+function loadTrackBuffer(r,i){
+ if(!ctx)return;
+ const file=r.id==='if-god-is-real'?IF_GOD_AUDIO[i]:null;
+ if(!file){
+  buffer=defaultBuffer;
+  if(engine.state==='play'&&buffer)engine.start();
+  return;
+ }
+ if(buffers.has(file)){
+  buffer=buffers.get(file);
+  r.tracks[i].dur=buffer.duration;
+  updatePositionState();
+  if(engine.state==='play')engine.start();
+  return;
+ }
+ buffer=null;
+ const url=`Audio/${encodeURIComponent(file)}`;
+ fetch(url).then(res=>{if(!res.ok)throw new Error(res.status);return res.arrayBuffer()})
+  .then(ab=>ctx.decodeAudioData(ab))
+  .then(b=>{
+   buffers.set(file,b);
+   r.tracks[i].dur=b.duration;
+   if(cur&&cur.r===r&&cur.i===i){
+    buffer=b;
+    updatePositionState();
+    if(engine.state==='play')engine.start();
+   }
+  }).catch(()=>setState('stop'));
 }
 const engine={_pos:0,t0:0,rate:1,state:'stop',src:null,
- get pos(){return this.src?clamp(this._pos+(ctx.currentTime-this.t0)*this.rate,0,TEST_DUR):this._pos},
- set pos(t){this.halt();this._pos=clamp(t,0,TEST_DUR);if(this.state==='play')this.start()},
+ get pos(){return this.src?clamp(this._pos+(ctx.currentTime-this.t0)*this.rate,0,currentDur()):this._pos},
+ set pos(t){this.halt();this._pos=clamp(t,0,currentDur());if(this.state==='play')this.start()},
  start(){
   if(!buffer)return;
   this.halt();
@@ -488,6 +541,7 @@ function load(r,i){
  $('#ltitle').textContent=track().title;$('#ltitle').style.fontSize=Math.min(27,720/track().title.length)+'px';
  $('#lsub').textContent=r.title;
  $('#stripe').setAttribute('fill',r.c[0]);
+ loadTrackBuffer(r,i);
  updateMediaSession(r,i);
 }
 function setState(s){engine.setState(s);sync();if('mediaSession' in navigator)navigator.mediaSession.playbackState=s==='play'?'playing':s==='pause'?'paused':'none';updatePositionState()}
