@@ -366,7 +366,7 @@ const actions={
  open(){if(!cur)load(RELEASES[0],0);$('#full').hidden=false;document.body.style.overflow='hidden';fit();$('#close').focus()},
  close(){$('#full').hidden=true;document.body.style.overflow='';$('#open').focus()},
  home(){location.hash=''},
- flip(){const c=$('#card');c.setAttribute('aria-pressed',c.classList.toggle('flipped'))},
+ flip(){const c=$('#card');const deg=(+c.dataset.deg||0)+180;c.dataset.deg=deg;c.querySelector('.flip').style.transform=`rotateY(${deg}deg)`;c.setAttribute('aria-pressed',(deg/180)%2===1)},
  zero(){zero=engine.pos}
 };
 document.addEventListener('click',e=>{
