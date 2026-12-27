@@ -71,7 +71,7 @@ small{color:var(--dim);font-size:14px}
 #keys [data-a=toggle]{background:linear-gradient(#f4854f,#d5551f)}
 button:active,.hit,#keys button.down{transform:translateY(4px);filter:brightness(.82)}
 #keys button:active,#keys .hit,#keys .down{box-shadow:0 1px 0 #15181a}
-@media(max-width:700px){.album{grid-template-columns:1fr}.hero svg{max-width:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.rel{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:100%}.rel svg{width:100%;margin:0 0 10px;flex:none}body{padding-bottom:140px}#mini{flex-wrap:wrap;row-gap:4px}.mid{flex:1 0 100%;order:-1}#open{margin-left:auto}}
+@media(max-width:700px){.album{grid-template-columns:1fr}.hero svg{max-width:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.rel{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:100%}.rel svg{width:100%;margin:0 0 10px;flex:none}body{padding-bottom:140px}#mini{flex-wrap:wrap;row-gap:4px}.mid{flex:1 0 100%;order:-1}#mini [data-a=prev]{margin-left:auto}#open{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ===== Finitura analogica ===== */
@@ -127,7 +127,7 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
 .refs form{display:flex;gap:8px;margin-top:14px}
 .refs input{flex:1;min-width:0;font:inherit;color:inherit;background:var(--bar);border:1px solid var(--line);border-radius:4px;padding:10px}
 .refs form button{border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:0 14px}
-#fader{top:358px}.scale{top:396px}
+#fader{top:358px}.scale{top:396px}#plabel{left:700px;top:418px;width:164px;text-align:center;font:600 12px/1 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;color:#d8b66a;opacity:.85;pointer-events:none}
 #card{padding:0;perspective:900px;filter:none!important}#card:active,#card.hit{transform:none}
 .flip{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
 .flipped .flip{transform:rotateY(180deg)}
@@ -189,6 +189,7 @@ h2{text-align:center;font-size:32px}h2:before,h2:after{content:"✦";font-size:1
   <div id="count"><span>Counter</span><button id="num" data-a="zero" aria-label="Reset counter">000</button></div>
   <span class="scale" style="left:702px">−10%</span><span class="scale" style="left:802px;text-align:right">+10%</span>
   <div id="fader" role="slider" aria-label="Pitch, slider"><i></i></div>
+  <div id="plabel">pitch control</div>
   <div class="track" id="seek" role="slider" aria-label="Position"><i></i></div>
   <div id="keys">
     <button data-a="prev"><b><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M4 2h3v12H4zM19 2L9 8l10 6z"/></svg></b>Prev</button><button data-a="rew"><b><svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><path d="M11 2L2 8l9 6zM21 2l-9 6 9 6z"/></svg></b>Rew</button>
